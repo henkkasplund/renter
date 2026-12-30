@@ -1,1 +1,3 @@
-secret_key = "18fd24bf6a2ad4dac04a33963db1c42f"
+import os
+
+secret_key = os.environ["SECRET_KEY"]

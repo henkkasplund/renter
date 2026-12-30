@@ -6,3 +6,4 @@ database.db
 *.png
 *.jpeg
 *.jpg
+.env
