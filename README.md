@@ -18,9 +18,22 @@ Sovelluksen pääasiallinen tietokohde on asuntoilmoitus ja toissijainen on luok
 RENTER sovelluksen kautta käyttäjä pystyy luomaaan ilmoituksen vuokrattavasta kohteesta. Käyttäjät voivat tykätä sekä lähettämään tarjouksia kohteista. Lähetetyn tarjouksen jälkeen vuokranantaja voi joko hyväksyä tai hylätä tarjouksen. Hyväksytyn tarjouksen jälkeen vuokralainen voi edellen perua tarjouksen, mutta jos hän hyväksyy sen vuokrasuhde voi alkaa. Hyväksytyn tarjouksen jälkeen molemmat osapuolet näkevät toistensa yhteystiedot sekä hakemuksessa että toisen käyttäjän omilla sivuilla. Jokaisella käyttäjällä on myös luokitus (1-5 tähteä), joka perustuu muiden käyttäjien antamiin arvosanoihin. Hyväksytyn tarjouksen jälkeen molemmat osapuolet voivat antaa arvosanan toisilleen. Kyseinen toiminnallisuus pysyy auki koko vuokrasuhteen ajan, jotta käyttäjä voi vielä muokata antamaansa arvosanaa.
 
 ## Sovelluksen asennus
-Asenna `flask`-kirjasto:
+Kloonaa repositorio
 ```bash
-pip install flask
+git clone https://github.com/henkkasplund/renter.git
+```
+Luo ja aktivoi virtuaaliympäristö
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+Asenna riippuvuudet
+```bash
+pip install flask python-dotenv
+```
+Luo `.env`-tiedosto ja lisää secret key
+```bash
+echo "SECRET_KEY=$(python3 -c 'import secrets; print(secrets.token_hex(32))')" > .env
 ```
 Luo tietokannan taulut ja lisää alkutiedot
 ```bash
